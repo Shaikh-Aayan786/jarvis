@@ -1,0 +1,26 @@
+@import "tailwindcss";
+
+html, body, #root { height: 100%; margin: 0; overflow: hidden; background: #040713; color: #e2e8f0; font-family: "Segoe UI", system-ui, sans-serif; }
+.glass { background: linear-gradient(160deg, rgb(15 23 48 / 0.84), rgb(8 13 30 / 0.8)); border: 1px solid rgb(56 189 248 / 0.22); backdrop-filter: blur(14px); box-shadow: 0 0 30px rgb(14 165 233 / 0.08), inset 0 1px 0 rgb(255 255 255 / 0.05); }
+.btn { display: inline-flex; align-items: center; justify-content: center; gap: 6px; border: 1px solid rgb(56 189 248 / 0.3); border-radius: 8px; padding: 6px 10px; font-size: 12px; background: rgb(14 165 233 / 0.08); cursor: pointer; transition: background .15s; }
+.btn:hover:not(:disabled) { background: rgb(14 165 233 / 0.25); }
+.btn:disabled { opacity: 0.35; cursor: default; }
+.btn.on { background: rgb(14 165 233 / 0.35); border-color: #22d3ee; }
+.field { width: 100%; background: rgb(2 6 23 / 0.7); border: 1px solid rgb(148 163 184 / 0.25); border-radius: 8px; padding: 7px 10px; font-size: 13px; outline: none; }
+.field:focus { border-color: #22d3ee; }
+.label3d { display: block; white-space: nowrap; text-align: center; font-size: 12px; line-height: 1.35; color: #e2e8f0; background: rgb(4 10 26 / 0.74); border: 1px solid rgb(56 189 248 / 0.3); border-radius: 8px; padding: 3px 10px; cursor: pointer; user-select: none; }
+.label3d > span { display: block; }
+.label3d > span.flex { display: flex; }
+.dot { display: inline-block; width: 7px; height: 7px; border-radius: 99px; box-shadow: 0 0 8px currentColor; flex: none; }
+.eyebrow { font-size: 10px; letter-spacing: 0.18em; text-transform: uppercase; color: #7dd3fc; }
+.scroll { overflow-y: auto; scrollbar-width: thin; scrollbar-color: #1e3a5f transparent; }
+.wave i { display: inline-block; width: 3px; height: 4px; margin: 0 1.5px; border-radius: 3px; background: #22d3ee; }
+.wave.on i { animation: wave 0.8s ease-in-out infinite; }
+@keyframes wave { 50% { height: 26px; } }
+.orb { width: 46px; height: 46px; flex: none; border-radius: 99px; background: radial-gradient(circle at 35% 35%, #e0f2fe, #0ea5e9 45%, #312e81); box-shadow: 0 0 24px #0ea5e9; animation: pulse-orb 2.4s ease-in-out infinite; }
+/* light mode: no see-through blur or pulsing over the moving scene */
+.lite .glass { backdrop-filter: none; background: rgb(10 16 34 / 0.94); box-shadow: none; }
+.lite .orb { animation: none; }
+.fade-in { animation: fade-in 0.35s ease-out forwards; }
+@keyframes fade-in { from { opacity: 1; } to { opacity: 0; } }
+@keyframes pulse-orb { 50% { transform: scale(1.08); box-shadow: 0 0 40px #7c3aed; } }
